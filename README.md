@@ -2,7 +2,7 @@
 
 [Visit the portfolio](https://portfolio-website-chi-rose-14.vercel.app/).
 
-A React and TypeScript portfolio for applied AI, machine learning and data engineering. Each case study links to a runnable demo and source code. Three.js renders illustrative project and workflow diagrams on demand; all content and links work without WebGL.
+A React and TypeScript portfolio for applied AI, machine learning and data engineering. Each case study links to a runnable demo and source code. The portfolio uses no WebGL; the interactive project cards work without graphics acceleration.
 
 ## Run locally
 
