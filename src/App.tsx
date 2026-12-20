@@ -154,9 +154,6 @@ function App() {
                   <h4>How it works</h4>
                   <ol>{caseStudies[p.id].stages.map(stage => <li key={stage}>{stage}</li>)}</ol>
                   <p>{caseStudies[p.id].note}</p>
-                  <Suspense fallback={<div className="scene-frame" aria-hidden="true" />}>
-                    <ProjectScene variant="workflow" tint={caseStudies[p.id].tint} />
-                  </Suspense>
                 </div>}
               </div>
             </article>)}
