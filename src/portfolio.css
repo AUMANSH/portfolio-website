@@ -28,7 +28,7 @@
 .portfolio .primary:hover { background:#dcfac4; }
 .portfolio .secondary:hover { background:var(--panel); }
 .portfolio .profile { padding:.65rem; border:1px solid var(--line); border-radius:1rem; background:#1b2923; margin:0; }
-.portfolio .profile img { display:block; width:100%; height:auto; aspect-ratio:1.12; object-fit:cover; object-position:center 35%; border-radius:.6rem; }
+.portfolio .profile img { display:block; width:100%; height:auto; aspect-ratio:1.22; object-fit:cover; object-position:center top; border-radius:.6rem; }
 .portfolio .profile figcaption { padding:.75rem .25rem .2rem; font-size:.82rem; color:var(--muted); }
 .portfolio .section, .portfolio .footer { border-top:1px solid var(--line); padding-block:clamp(2.8rem,6vw,5rem); }
 .portfolio h2 { font-size:clamp(2rem,4.5vw,3.4rem); line-height:1.06; margin:.65rem 0; font-weight:750; letter-spacing:-.056em; }
