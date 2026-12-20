@@ -1,8 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './portfolio.css'
 import { caseStudies, education, roles } from './profile'
-
-const ProjectScene = lazy(() => import('./ProjectScene'))
 
 const github = 'https://github.com/AUMANSH'
 const leetcode = 'https://leetcode.com/u/aumanshgupta01/'
@@ -120,14 +118,13 @@ function App() {
             <figcaption><span className="marker" /> Bengaluru, India</figcaption>
           </figure>
         </section>
-        <section className="wrap scene-feature" aria-labelledby="map-title">
+        <section className="wrap project-shortcuts" aria-labelledby="shortcuts-title">
           <div>
-            <p className="eyebrow">Portfolio map</p>
-            <h2 id="map-title">Explore the work</h2>
+            <p className="eyebrow">Portfolio</p>
+            <h2 id="shortcuts-title">Explore the work</h2>
             <p className="section-intro">Pick a project to see the problem, workflow and live demo.</p>
             <ul className="map-links">{projects.map(p => <li key={p.id}><a href={'/projects#' + p.id} style={{ color: caseStudies[p.id].tint }}>{p.name} <span aria-hidden="true">↗</span></a></li>)}</ul>
           </div>
-          <Suspense fallback={<div className="scene-frame" aria-hidden="true" />}><ProjectScene variant="map" /></Suspense>
         </section></>}
  
         {page === 'Projects' && <section id="projects" className="wrap section" aria-labelledby="projects-title">
