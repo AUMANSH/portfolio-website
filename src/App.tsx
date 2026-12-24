@@ -1,221 +1,242 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowUp, ArrowUpRight, Check, Copy, Download, Mail, MapPin,
+  Menu, Moon, Plus, Sun, X,
+} from 'lucide-react'
+import { FaAws, FaDocker, FaGithub, FaLinkedin } from 'react-icons/fa6'
+import { SiFastapi, SiPython, SiPytorch, SiTensorflow } from 'react-icons/si'
+import { credentials, education, email, github, linkedin, profiles, resume, roles } from './profile'
+import { totalProjects } from './archive'
+import { About, ProfileLinks, Research } from './components/Background'
+import Portrait from './components/Portrait'
+import Projects from './components/Projects'
 import './portfolio.css'
-import { caseStudies, education, roles } from './profile'
 
-const github = 'https://github.com/AUMANSH'
-const leetcode = 'https://leetcode.com/u/aumanshgupta01/'
-const hackerrank = 'https://www.hackerrank.com/profile/aumansh_gupta111'
-const hackerearth = 'https://www.hackerearth.com/@aumanshgupta2004/'
-const scholar = 'https://scholar.google.com/citations?user=_vMnxc4AAAAJ&hl=en'
-const email = 'aumanshgupta2004@gmail.com'
-const linkedin = 'https://www.linkedin.com/in/aumansh-vijayendra-gupta-5aa951269/'
-const projects = [
-  { id: 'migration', name: 'Migration Workbench', type: 'Applied AI', tone: 'mint',
-    summary: 'Review a proposed database migration before it touches real data.',
-    evidence: 'The public demo shows mapping review, a deterministic dry run, human approval, reconciliation and rollback.',
-    stack: ['Python', 'FastAPI', 'SQLite'],
-    demo: 'https://agentic-data-migration-planner-and.vercel.app/',
-    repo: github + '/Agentic-Data-Migration-Planner-and-Reconciliation-Workbench' },
-  { id: 'seismo', name: 'SeismoTrace', type: 'Data Engineering', tone: 'sky',
-    summary: 'Explore recent earthquakes and see how event estimates change over time.',
-    evidence: 'The live catalog uses USGS data. A 3D globe, revision explorer and local data analysis offer different ways to inspect it.',
-    stack: ['React', 'USGS', 'Python'],
-    demo: 'https://aumansh.github.io/SeismoTrace/dist/index.html',
-    repo: github + '/SeismoTrace' },
-  { id: 'atlas', name: 'Code Atlas Lab', type: 'Developer Tools', tone: 'gold',
-    summary: 'Trace code dependencies before changing a module.',
-    evidence: 'Compare two real commits from Pallets Click or open your own Graphify export locally in the browser.',
-    stack: ['Python AST', 'Git', 'SQLite'],
-    demo: 'https://aumansh.github.io/Code-Atlas-Lab/',
-    repo: github + '/Code-Atlas-Lab' },
-  { id: 'flow', name: 'FlowLens', type: 'Applied AI', tone: 'lilac',
-    summary: 'Review activity in an area without uploading camera footage.',
-    evidence: 'Browser-based person detection, optional door-log context and a human review queue. It does not identify people or infer authorization.',
-    stack: ['React', 'TensorFlow.js', 'COCO-SSD'],
-    demo: 'https://aumansh.github.io/FlowLens/demo.html',
-    repo: github + '/FlowLens' },
-] as const
+const sections = ['Home', 'Projects', 'About', 'Experience', 'Research', 'Education', 'Contact']
+const path = window.location.pathname.replace(/\/+$/, '') || '/'
+const home = path === '/'
+const page = home ? 'Home' : sections.find(name => '/' + name.toLowerCase() === path)
 
-const credentials = [
-  ['Stanford University', 'Probability for Artificial Intelligence', 'https://pai.stanford.edu/pai1/certificate/08in6v'],
-  ['Stanford University', 'Code in Place', 'https://codeinplace.stanford.edu/cip6/certificate/w6e2hi'],
-  ['IBM · Coursera', 'RAG and Agentic AI', 'https://coursera.org/verify/professional-cert/QYOZK86RJY9J'],
-  ['Microsoft · Coursera', 'AI & ML Engineering', 'https://coursera.org/verify/professional-cert/KE6N0RAZE8SR'],
-] as const
+function Header() {
+  const [active, setActive] = useState(page)
+  const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
+  function switchTheme() {
+    const next = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    setDark(!dark)
+    try { localStorage.setItem('theme', next) } catch { /* Storage is optional. */ }
+  }
 
-type ProjectId = (typeof projects)[number]['id']
-function Illustration({ id }: { id: ProjectId }) {
-  return <svg className="project-art" viewBox="0 0 360 104" aria-hidden="true" fill="none">
-    <g stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round">
-      {id === 'migration' && <>
-        <path d="M12 24h77v56H12zM134 24h88v56h-88zM267 24h78v56h-78zM89 52h45m88 0h45M120 47l6 5-6 5m133-10 6 5-6 5"/>
-        <path d="M25 42h48m-48 10h33m-33 10h39M282 43h35m-35 10h48m-48 10h24M165 51l9 10 19-19"/>
-      </>}
-      {id === 'seismo' && <>
-        <path d="M19 53h322M42 23h276M42 83h276M64 16v72m58-72v72m58-72v72m58-72v72m58-72v72" opacity=".28"/>
-        <path d="M19 53h50l13 7 11-14 13 7h27l10-15 13 32 11-42 10 49 15-23 10 5 12-9 10 3h32l9-8 9 16 12-8h55" strokeWidth="2"/>
-      </>}
-      {id === 'atlas' && <>
-        <path d="M38 51l73-22 69 45 64-53 72 31-58 32-14-63m-64 53 78 10M111 29l26 49-99-27" opacity=".65"/>
-        {[[38,51],[111,29],[137,78],[180,74],[244,21],[258,84],[316,52]].map(([x,y]) => <circle key={x} cx={x} cy={y} r={x===180?8:5} fill="var(--panel)"/>)}
-      </>}
-      {id === 'flow' && <>
-        <path d="M27 37V18h23m260 0h23v19m0 30v19h-23m-260 0H27V67M76 65h57v12H76zM151 52h57v25h-57zM226 36h57v41h-57z" opacity=".65"/>
-        <path d="M54 86h252M76 58h57m18-14h57m18-16h57"/>
-      </>}
-    </g>
-  </svg>
+  useEffect(() => {
+    if (!home) return
+    const areas = sections.map(name => document.getElementById(name.toLowerCase()))
+    const update = () => {
+      const last = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const index = areas.findLastIndex(area => area && area.getBoundingClientRect().top <= 130)
+      setActive(last ? 'Contact' : sections[Math.max(0, index)])
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  const target = (name: string) => {
+    if (name === 'Home') return home ? '#home' : '/'
+    if (home && name === 'Contact') return '#contact'
+    return '/' + name.toLowerCase()
+  }
+  return (
+    <header className="header" onKeyDown={e => {
+      if (open && e.key === 'Escape') { setOpen(false); toggle.current?.focus() }
+    }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
+      <nav className="wrap nav" aria-label="Primary">
+        <a className="brand" href={target('Home')} aria-label="Aumansh Gupta, home" onClick={() => setOpen(false)}>AG<span>.</span></a>
+        <div className="nav-actions">
+          <button type="button" className="theme" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={switchTheme}>
+            {dark ? <Sun size={20} /> : <Moon size={19} />}
+          </button>
+          <a href={target('Contact')} className="pill solid talk" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={18}/></a>
+          <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)}>
+            {open ? <X/> : <Menu/>}
+          </button>
+        </div>
+        <div id="nav-links" className={'nav-links' + (open ? ' open' : '')}>
+          {sections.slice(0, -1).map(name =>
+            <a key={name} href={target(name)} aria-current={active === name ? (home ? 'location' : 'page') : undefined}
+              onClick={() => setOpen(false)}>{name}</a>
+          )}
+        </div>
+      </nav>
+    </header>
+  )
 }
 
-const pages = [
-  ['/', 'Home'],
-  ['/projects', 'Projects'],
-  ['/experience', 'Experience'],
-  ['/education', 'Education'],
-  ['/contact', 'Contact'],
-] as const
+function Socials() {
+  return <div className="socials">
+    <a href={github} target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub/></a>
+    <a href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin/></a>
+    <a href={'mailto:' + email} aria-label="Email Aumansh"><Mail strokeWidth={2.1}/></a>
+  </div>
+}
+
+function Hero() {
+  return (
+    <section id="home" aria-labelledby="name">
+      <div className="wrap hero">
+        <div className="intro">
+          <p className="kicker">Hey, I’m</p>
+          <h1 id="name">Aumansh<br/>Gupta<span>.</span></h1>
+          <p className="role">Applied AI &amp; Machine Learning</p>
+          <p className="bio">I build AI agents, computer vision tools and data pipelines that help people check automated decisions.</p>
+          <div className="hero-actions">
+            <a className="pill solid" href="/projects">View {totalProjects} projects <ArrowUpRight size={18}/></a>
+            <a className="pill outline" href={resume.url} download={resume.filename} aria-label="Download resume (PDF)">Resume <Download size={17}/></a>
+          </div>
+          <div className="meta">
+            <Socials/>
+            <span className="location"><MapPin size={16}/> Bengaluru, India</span>
+          </div>
+        </div>
+        <Portrait/>
+      </div>
+      <div className="tools">
+        <ul className="wrap" aria-label="Tools I use">
+          <li><SiPython/>Python</li>
+          <li><SiPytorch/>PyTorch</li>
+          <li><SiTensorflow/>TensorFlow</li>
+          <li><SiFastapi/>FastAPI</li>
+          <li><FaDocker/>Docker</li>
+          <li><FaAws aria-label="AWS"/></li>
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Experience() {
+  const Title = home ? 'h2' : 'h1'
+  return (
+    <section className="wrap section" id="experience" aria-labelledby="experience-title">
+      <div className="section-heading">
+        <Title id="experience-title">Experience<span>.</span></Title>
+        {home && <a className="text-link" href="/experience">All {roles.length} internships <ArrowUpRight size={18}/></a>}
+      </div>
+      <div className="timeline">
+        {roles.slice(0, home ? 3 : roles.length).map((role, i) => (
+          <details name="roles" key={role.company} open={!i}>
+            <summary>
+              <span className="dates">{role.dates}</span>
+              <span className="job-title">{role.title}<span>{role.company}</span></span>
+              <span className="expand"><Plus size={20}/></span>
+            </summary>
+            <div className="job-detail">
+              <p>{role.detail}</p>
+              <ul className="tags">{role.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Education() {
+  const Title = home ? 'h2' : 'h1'
+  return (
+    <section className="wrap section" id="education" aria-labelledby="education-title">
+      <div className="section-heading">
+        <Title id="education-title">Education<span>.</span></Title>
+        {home && <a className="text-link" href="/education">All {credentials.length} credentials <ArrowUpRight size={18}/></a>}
+      </div>
+      <div className="academics">
+        <div>
+          {education.map(d => <article key={d.school}>
+            <p className="dates">{d.dates}</p><h3>{d.title}</h3><p>{d.school}</p>
+            <p>{d.result}</p>
+          </article>)}
+          <a className="text-link" href={profiles[1][1]} target="_blank" rel="noreferrer">Stanford Probability for AI portfolio <ArrowUpRight size={17}/></a>
+        </div>
+        <div>
+          <h3>Courses &amp; credentials</h3>
+          {credentials.slice(0, home ? 4 : credentials.length).map(([issuer, title, url]) => <a className="certificate" key={url} href={url} target="_blank" rel="noreferrer">
+            <span>{title}<small>{issuer}</small></span><ArrowUpRight size={20}/>
+          </a>)}
+        </div>
+      </div>
+      <ProfileLinks/>
+    </section>
+  )
+}
+
+function Contact() {
+  const Title = page === 'Contact' ? 'h1' : 'h2'
+  const [result, setResult] = useState('')
+  useEffect(() => {
+    if (!result) return
+    const timer = window.setTimeout(() => setResult(''), 2600)
+    return () => clearTimeout(timer)
+  }, [result])
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email)
+      setResult('Email copied')
+    } catch {
+      setResult('Select the address to copy it')
+    }
+  }
+  return <section id="contact" aria-labelledby="contact-title">
+    <div className="wrap contact-inner">
+      <Title id="contact-title">Let’s talk<span>.</span></Title>
+      <p>Have an AI or data engineering project in mind? Get in touch.</p>
+      <div className="email">
+        <a href={'mailto:' + email}>{email}<ArrowUpRight/></a>
+        <button type="button" aria-label="Copy email address" onClick={copyEmail}>
+          {result === 'Email copied' ? <Check size={17}/> : <Copy size={17}/>}
+        </button>
+        <span role="status">{result}</span>
+      </div>
+    </div>
+  </section>
+}
 
 function App() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
   useEffect(() => {
-    const legacy: Record<string, string> = { '#projects': '/projects', '#contact': '/contact', '#certifications': '/education', '#background': '/education' }
-    const target = path === '/' ? legacy[window.location.hash] : undefined
-    if (target) window.location.replace(target)
-  }, [path])
-  const page = pages.find(([url]) => url === path)?.[1]
-  useEffect(() => {
-    document.title = page === 'Home' ? 'Aumansh Gupta | Applied AI & Data Engineering' : (page ?? 'Page not found') + ' | Aumansh Gupta'
-  }, [page])
-  const [filter, setFilter] = useState('All projects')
-  const [study, setStudy] = useState<ProjectId | null>(() => projects.find(p => '#' + p.id === window.location.hash)?.id ?? null)
-  const selected = projects.find(p => p.id === study)
-  const changeFilter = (label: string) => {
-    setFilter(label)
-    if (label !== 'All projects' && selected?.type !== label) setStudy(null)
-  }
-  const filtered = projects.filter(p => filter === 'All projects' || p.type === filter)
-  return (
-    <div className="portfolio">
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="topbar">
-        <nav className="wrap navigation" aria-label="Primary">
-          <a className="wordmark" href="/" aria-label="Aumansh Gupta, home">AG<span>.</span></a>
-          <div className="nav-links">{pages.map(([url, label]) => <a key={url} href={url} aria-current={path === url ? 'page' : undefined}>{label}</a>)}</div>
-        </nav>
-      </header>
+    document.title = home ? 'Aumansh Gupta | Applied AI & Machine Learning' : (page ?? 'Page not found') + ' | Aumansh Gupta'
+    if (home && ['#certifications', '#background'].includes(window.location.hash)) {
+      window.location.replace('/education')
+      return
+    }
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
 
-      <main id="main" tabIndex={-1}>
-        {page === 'Home' && <>
-        <section id="home" className="hero wrap" aria-labelledby="name">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="marker" /> Applied AI &amp; Machine Learning</p>
-            <h1 id="name">Aumansh<br />Vijayendra Gupta<span>.</span></h1>
-            <p className="intro">I build AI tools and data pipelines with Python and SQL, with a focus on making automated decisions easy to test, review and undo.</p>
-            <div className="actions"><a className="button primary" href="/projects">Explore projects <span aria-hidden="true">↓</span></a><a className="button secondary" href={github}>GitHub <span aria-hidden="true">↗</span></a></div>
-          </div>
-          <figure className="profile">
-            <img alt="Portrait of Aumansh Vijayendra Gupta" src="/profile.jpg" width="480" height="540" fetchPriority="high" />
-            <figcaption><span className="marker" /> Bengaluru, India</figcaption>
-          </figure>
-        </section>
-        <section className="wrap project-shortcuts" aria-labelledby="shortcuts-title">
-          <div>
-            <p className="eyebrow">Portfolio</p>
-            <h2 id="shortcuts-title">Explore the work</h2>
-            <p className="section-intro">Pick a project to see the problem, workflow and live demo.</p>
-            <ul className="map-links">{projects.map(p => <li key={p.id}><a href={'/projects#' + p.id} style={{ color: caseStudies[p.id].tint }}>{p.name} <span aria-hidden="true">↗</span></a></li>)}</ul>
-          </div>
-        </section></>}
- 
-        {page === 'Projects' && <section id="projects" className="wrap section" aria-labelledby="projects-title">
-          <p className="eyebrow">01 / Portfolio</p>
-          <h1 className="page-title" id="projects-title">Selected projects</h1>
-          <p className="section-intro">Try the live demos or read the source to see how each project works.</p>
-          <div className="filters" role="group" aria-label="Filter projects">
-            {['All projects', 'Applied AI', 'Data Engineering', 'Developer Tools'].map(label =>
-              <button key={label} type="button" aria-pressed={filter === label} onClick={() => changeFilter(label)}>{label}</button>
-            )}
-          </div>
-          <p className="sr-only" role="status">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} shown</p>
-          <div className="project-grid">
-            {filtered.map(p => <article className={'project ' + p.tone + (study === p.id ? ' chosen' : '')} key={p.id} id={p.id}>
-              <Illustration id={p.id} />
-              <div className="project-copy">
-                <p className="project-type">{p.type}</p>
-                <h3>{p.name}</h3>
-                <p className="summary">{p.summary}</p>
-                <p className="evidence">{p.evidence}</p>
-                <ul className="stack" aria-label="Technologies">{p.stack.map(s => <li key={s}>{s}</li>)}</ul>
-                <div className="project-links"><button className="case-button" type="button" aria-expanded={study === p.id} aria-controls={study === p.id ? 'case-' + p.id : undefined} onClick={() => setStudy(study === p.id ? null : p.id)}>{study === p.id ? 'Hide case study' : 'View case study'}</button><a href={p.demo} aria-label={'Live demo: ' + p.name}>Live demo <span aria-hidden="true">↗</span></a><a href={p.repo} aria-label={'Source code: ' + p.name}>Source code <span aria-hidden="true">↗</span></a></div>
-                {study === p.id && <div className="case-study" id={'case-' + p.id}>
-                  <h4>How it works</h4>
-                  <ol>{caseStudies[p.id].stages.map(stage => <li key={stage}>{stage}</li>)}</ol>
-                  <p>{caseStudies[p.id].note}</p>
-                </div>}
-              </div>
-            </article>)}
-          </div>
-        </section>}
-
-        {page === 'Experience' && <section className="wrap section" aria-labelledby="experience-title">
-          <p className="eyebrow">Professional background</p>
-          <h1 id="experience-title" className="page-title">Experience</h1>
-          <p className="section-intro">Selected work in data engineering, automation, analytics and machine learning.</p>
-          <div className="timeline">{roles.map(role => <article key={role.company} className="timeline-card">
-            <p className="eyebrow">{role.dates}</p><h2>{role.title}</h2><p className="timeline-org">{role.company}</p>
-            <p>{role.detail}</p><p className="timeline-tools">{role.tools}</p>
-          </article>)}</div>
-        </section>}
-
-        {page === 'Education' && <section className="wrap section" aria-labelledby="education-title">
-          <p className="eyebrow">Academic background</p>
-          <h1 id="education-title" className="page-title">Education</h1>
-          <div className="background">
-            <div>
-              <h2>Degree programs</h2>
-              <div className="timeline">{education.map(degree => <article className="timeline-card" key={degree.school}>
-                <p className="eyebrow">{degree.dates}</p><h3>{degree.title}</h3><p className="timeline-org">{degree.school}</p>
-              </article>)}</div>
-              <h2 className="skills-heading">Core tools</h2>
-              <ul className="stack about-stack" aria-label="Core tools">
-                {['Python', 'SQL', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'Git'].map(s => <li key={s}>{s}</li>)}
-              </ul>
-              <h2 className="skills-heading">Research</h2>
-              <a className="inline-link" href={scholar}>Publications on Google Scholar <span aria-hidden="true">↗</span></a>
-              <h2 className="skills-heading">Coding practice</h2>
-              <ul className="practice-links">
-                <li><a className="inline-link" href={leetcode}>LeetCode <span aria-hidden="true">↗</span></a><p>Algorithm and SQL practice, including Top SQL 50 and Introduction to Pandas badges.</p></li>
-                <li><a className="inline-link" href={hackerearth}>HackerEarth <span aria-hidden="true">↗</span></a><p>Coding practice and challenge profile.</p></li>
-                <li><a className="inline-link" href={hackerrank}>HackerRank <span aria-hidden="true">↗</span></a><p>Programming problem-solving and skills practice.</p></li>
-              </ul>
-            </div>
-            <div className="credentials">
-              <h2>Courses &amp; credentials</h2>
-              <p>Non-degree coursework and professional certificates.</p>
-              <ul>{credentials.map(([issuer, title, url]) => <li key={title}>
-                <a href={url}><span><small>{issuer}</small><strong>{title}</strong></span><span aria-hidden="true">↗</span></a>
-              </li>)}</ul>
-              <a className="inline-link" href="https://pai.stanford.edu/pai1/portfolio/ZsPnyyt3CRdp9An3EWIRiTTKCZd2">Probability for AI course portfolio <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </section>}
-
-        {page === 'Contact' && <section id="contact" className="wrap section" aria-labelledby="contact-title">
-          <p className="eyebrow">03 / Contact</p>
-          <h1 className="page-title" id="contact-title">Get in touch</h1>
-          <p className="section-intro">Get in touch about applied AI, ML engineering or data roles.</p>
-          <a className="inline-link contact-email" href={'mailto:' + email}>{email}</a>
-          <div className="actions"><a className="button primary" href={'mailto:' + email}>Send an email <span aria-hidden="true">↗</span></a><a className="button secondary" href={linkedin}>LinkedIn <span aria-hidden="true">↗</span></a><a className="button secondary" href={github}>GitHub <span aria-hidden="true">↗</span></a></div>
-        </section>}
-        {!page && <section className="wrap section"><h1 className="page-title">Page not found</h1><a className="inline-link" href="/">Back to the homepage</a></section>}
-      </main>
-
-      <footer className="wrap footer">
-        <p className="footer-name">Aumansh Vijayendra Gupta</p>
-        <div><a href={linkedin}>LinkedIn</a><a href={github}>GitHub</a></div>
-      </footer>
-    </div>
-  )
+  return <>
+    <a className="skip" href="#main">Skip to content</a>
+    <Header/>
+    <main id="main" tabIndex={-1}>
+      {home && <Hero/>}
+      {(home || page === 'Projects') && <Projects featured={home}/>}
+      {(home || page === 'About') && <About home={home}/>}
+      {(home || page === 'Experience') && <Experience/>}
+      {(home || page === 'Research') && <Research home={home}/>}
+      {(home || page === 'Education') && <Education/>}
+      {!page && <section className="section wrap"><h1>Page not found</h1><a className="text-link" href="/">Back to home <ArrowUpRight size={18}/></a></section>}
+      <Contact/>
+    </main>
+    <footer>
+      <div className="wrap foot">
+        <p>© {new Date().getFullYear()} Aumansh Vijayendra Gupta</p>
+        <Socials/>
+        <a className="text-link" href="#main">Back to top <ArrowUp size={16}/></a>
+      </div>
+    </footer>
+  </>
 }
 
 export default App

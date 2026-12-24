@@ -1,37 +1,55 @@
-@import "tailwindcss";
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource/caveat/latin-600.css';
 
-@theme {
-  --color-slate-850: #161b22;
-  --color-slate-900: #0f1115;
-  --color-slate-950: #0a0c10;
-  --color-cyan-400: #00d2ff;
-  --color-cyan-500: #00a8cc;
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+:root {
+  --paper: #faf9f6;
+  --surface: #fff;
+  --soft: #f1f0ea;
+  --ink: #191917;
+  --text: #555552;
+  --line: #deded7;
+  --edge: #c9c9c3;
+  --orange: #ff5923;
+  --link: #b33400;
+  --header: 84px;
+  --sans: 'DM Sans Variable', Arial, sans-serif;
+  color-scheme: light;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer base {
-  body {
-    @apply bg-slate-900 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161615;
+  --surface: #262625;
+  --soft: #1e1e1d;
+  --line: #393936;
+  --edge: #52524d;
+  --ink: #faf9f6;
+  --text: #c2c2bb;
+  --link: #ff946a;
 }
 
-html {
-  scroll-behavior: smooth;
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, ul, ol { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { text-decoration: none; color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; background: none; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+svg { display: block; flex-shrink: 0; }
+::selection { background: #ffd4c2; color: #191917; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 5px; }
+main:focus { outline: none; }
+html { scroll-padding-top: var(--header); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
-
-/* Glassmorphism utilities */
-.glass-panel {
-  @apply bg-slate-800/40 backdrop-blur-md border border-slate-700/50 shadow-xl;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }
-
-.glow-bg {
-  position: fixed;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 50% 30%, rgba(0, 210, 255, 0.08), transparent 40%);
-  z-index: -1;
-  pointer-events: none;
+@media (max-width: 760px) {
+  :root { --header: 68px; }
 }
